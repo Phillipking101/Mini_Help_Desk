@@ -128,4 +128,4 @@ Log in using your administrator account.
 
 **Phone:** +265996508921
 
-**GitHub:** https://github.com/Phillipking101
+**GitHub:** https://github.com/Phillipking101/Mini_Help_Desk.git
