@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+  </head>
+  <body>
+    {% include 'Navbar.html' %}
+    <div class=" col-4 offset-3">
+    {%if messages %}
+    {% for message in messages %}
+    <div class="alert alert-warning alert-dismissible fade show" role="alert">
+      {{message}}
+  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>
+{% endfor %}
+{% endif %}
+    </div>
+
+    {% block content %}
+    <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">TASK ID</th>
+      <th scope="col">TASK TITLE</th>
+      <th scope="col">TASK CREATED BY</th>
+      <th scope="col">TASK CREATED ON</th>
+      <th scope="col">TASK DUE DATE</th>
+      <th scope="col">TASK STATUS</th>
+      <th scope="col">ACTION</th>
+    </tr>
+  </thead>
+  <tbody>
+      {% for TaskDatas in TaskData %}
+      <tr>
+      <td>{{TaskDatas.id}}</td>
+      <td>{{TaskDatas.TASK_TITLE}}</td>
+      <td>{{TaskDatas.TASK_CREATED_BY}}</td>
+      <td>{{TaskDatas.TASK_CREATED_ON}}</td>
+      <td>{{TaskDatas.TASK_DUE_DATE}}</td>
+      <td>{{TaskDatas.TASK_STATUS}}</td>
+      <td><a href="{% url 'TaskInfo' TaskDatas.id %}">View</a></td>
+    </tr>
+      {% endfor %}
+  </tbody>
+</table>
+    {% endblock %}
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js" integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu" crossorigin="anonymous"></script>
+  </body>
+</html>

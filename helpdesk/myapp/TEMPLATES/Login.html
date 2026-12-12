@@ -1,0 +1,16 @@
+{% extends 'Base.html' %}
+
+{% block content %}
+<div class="d-flex justify-content-center align-items-start min-vh-100 pt-5">
+    <div class="col-4">
+        <h1 class="text-center">Login</h1>
+
+        <form action="" method="POST">
+            {% csrf_token %}
+            {{form}}
+            <br>
+            <button type="submit" class="btn btn-info">Login</button>
+        </form>
+    </div>
+</div>
+{% endblock %}
