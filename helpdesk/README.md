@@ -18,7 +18,8 @@ The application includes user authentication and two user roles: Administrator a
 ### Step 1: Clone the repository
 
 ```bash
-git clone https://github.com/Phillipking101/Mini_Help_Desk.git```
+git clone https://github.com/Phillipking101/Mini_Help_Desk.git
+```
 
 ### Step 2: Navigate to the project directory
 
