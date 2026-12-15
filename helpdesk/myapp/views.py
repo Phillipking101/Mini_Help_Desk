@@ -11,7 +11,7 @@ def get_user_tasks(request):
     if request.user.is_staff:
         return TaskDetail.objects.all()
 
-    return TaskDetail.objects.filter(TASK_CREATED_BY=str(request.user))
+    return TaskDetail.objects.filter(TASK_CREATED_BY= request.user)
 
 # Create your views here.
 def Basepage(request):
