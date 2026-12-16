@@ -27,14 +27,14 @@ class HelpDeskAPITests(APITestCase):
         self.task = TaskDetail.objects.create(
             TASK_TITLE='Test Task',
             TASK_CREATED_BY=self.user,
-            TASK_DUE_DATE='2026-12-20T10:00:00Z',
+            TASK_DUE_DATE='2026-12-20',
             TASK_DESCRIPTION='Testing the help desk API'
         )
 
         self.another_task = TaskDetail.objects.create(
             TASK_TITLE='Another User Task',
             TASK_CREATED_BY=self.another_user,
-            TASK_DUE_DATE='2026-12-23T10:00:00Z',
+            TASK_DUE_DATE='2026-12-23',
             TASK_DESCRIPTION='This belongs to another user'
         )
 
@@ -53,7 +53,7 @@ class HelpDeskAPITests(APITestCase):
 
         data = {
             'TASK_TITLE': 'New Task',
-            'TASK_DUE_DATE': '2026-12-22T10:00:00Z',
+            'TASK_DUE_DATE': '2026-12-22',
             'TASK_DESCRIPTION': 'A newly created task'
         }
 
@@ -88,7 +88,7 @@ class HelpDeskAPITests(APITestCase):
 
         data = {
             'TASK_TITLE': 'Changed Title',
-            'TASK_DUE_DATE': '2026-12-24T10:00:00Z',
+            'TASK_DUE_DATE': '2026-12-24',
             'TASK_DESCRIPTION': 'Trying to change another ticket'
         }
 
